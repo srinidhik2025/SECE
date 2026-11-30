@@ -1,19 +1,30 @@
-const express = require('express')
-const app = express()
-require('dotenv').config()
-const mongoose=require('mongoose')
-mongoose.connect(process.env.MONGO_URL)
-        .then(()=>console.log("MongoDb Connected"))
-        .catch((error)=>console.log(error))
+
+const express = require('express');
+const connectDB = require('./config/db');
+const helmet=require('helmet')
+const app = express();
+const errorHandler=require('./middleware/errorMiddleware');
+
+require('dotenv').config();
+
+app.use(helmet())
+connectDB();
+
+app.use(express.json());//accessing data from req it will convert raw data into json format
+
+app.use('/tasks', require('./routes/taskRoutes'));
 
 app.get('/', (req, res) => {
-    res.send("Get api working")
-})
+    res.send("Get API working");
+});
 
 app.get('/api', (req, res) => {
-    res.send("Get api working")
-})
+    console.log(res.getHeaders());
+    res.send("Get API working");
+});
+
+app.use(errorHandler);
 
 app.listen(3000, () => {
-    console.log('server running on 3000');
-})
+    console.log('Server running on port 3000');
+});

@@ -1,0 +1,118 @@
+
+const Task = require('../models/Task');
+
+// CREATE TASK
+const createTask = async (req, res,next) => {
+    try {
+        const { title, description, priority } = req.body;
+
+        const task = await Task.create({
+            title,
+            description,
+            priority
+        });
+
+        res.status(201).json({
+            msg: "Task created successfully",
+            data: task
+        });
+
+    } catch (error) {
+
+            next(error)
+       
+    }
+};
+
+// GET ALL TASKS
+const getTasks = async (req, res,next) => {
+    try {
+        const tasks = await Task.find();
+
+        res.status(200).json({
+            msg: "Tasks fetched successfully",
+            data: tasks
+        });
+
+    } catch (error) {
+        next(error)
+    }
+};
+
+// GET TASK BY ID
+const getTaskById = async (req, res,next) => {
+    try {
+        const task = await Task.findById(req.params.id);
+
+        if (!task) {
+            return res.status(404).json({
+                msg: "No task matching this ID"
+            });
+        }
+
+        res.status(200).json({
+            msg: "Task fetched successfully",
+            data: task
+        });
+
+    } catch (error) {
+        next(error)
+    }
+};
+
+// UPDATE TASK
+const updateTask = async (req, res,next) => {
+    try {
+        const task = await Task.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!task) {
+            return res.status(404).json({
+                msg: "No task matching this ID"
+            });
+        }
+
+        res.status(200).json({
+            msg: "Task updated successfully",
+            data: task
+        });
+
+    } catch (error) {
+        next(error)
+    }
+};
+
+// DELETE TASK
+const deleteTask = async (req, res,next) => {
+    try {
+        const task = await Task.findByIdAndDelete(req.params.id);
+
+        if (!task) {
+            return res.status(404).json({
+                msg: "No task matching this ID"
+            });
+        }
+
+        res.status(200).json({
+            msg: "Task deleted successfully",
+            data: task
+        });
+
+    } catch (error) {
+        next(error)
+    }
+};
+
+module.exports = {
+    createTask,
+    getTasks,
+    getTaskById,
+    updateTask,
+    deleteTask
+};
