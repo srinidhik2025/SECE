@@ -3,16 +3,22 @@ const express = require('express');
 const connectDB = require('./config/db');
 const helmet=require('helmet')
 const app = express();
+const cors=require('cors')
 const errorHandler=require('./middleware/errorMiddleware');
 
 require('dotenv').config();
 
 app.use(helmet())
-connectDB();
+app.use(cors({
+    origin:'http://localhost:5173'
+}))
 
 app.use(express.json());//accessing data from req it will convert raw data into json format
 
+
 app.use('/tasks', require('./routes/taskRoutes'));
+
+app.use('/api',require('./routes/uploadRoutes'));
 
 app.get('/', (req, res) => {
     res.send("Get API working");
@@ -25,6 +31,16 @@ app.get('/api', (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(3000, () => {
-    console.log('Server running on port 3000');
-});
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(3000, () => {
+            console.log('Server running on port 3000');
+        });
+    } catch (error) {
+        console.error('Failed to connect to the database:', error);
+        process.exitCode = 1;
+    }
+};
+
+startServer();

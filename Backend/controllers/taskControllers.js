@@ -4,11 +4,12 @@ const Task = require('../models/Task');
 // CREATE TASK
 const createTask = async (req, res,next) => {
     try {
-        const { title, description, priority } = req.body;
+        const { title, description, status, priority } = req.body;
 
         const task = await Task.create({
             title,
             description,
+            status,
             priority
         });
 
@@ -24,7 +25,7 @@ const createTask = async (req, res,next) => {
     }
 };
 
-// GET ALL TASKS
+// GET ALL TASKS 
 const getTasks = async (req, res,next) => {
     try {
         const tasks = await Task.find();

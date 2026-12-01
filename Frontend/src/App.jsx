@@ -8,6 +8,7 @@ import Service from './pages/Service'
 import Contact from './pages/Contact'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
+import Task from "./pages/Task"
 
 const App = () => {
 
@@ -18,6 +19,7 @@ const App = () => {
             <Routes>
 
                 <Route path="/" element={<Home />} />
+                <Route path="/task" element={<Task />} />
 
                 <Route path="/about" element={<About />} />
 
@@ -31,6 +33,7 @@ const App = () => {
                     path="/productDetails/:id"
                     element={<ProductDetails />}
                 />
+               
 
             </Routes>
         </>
