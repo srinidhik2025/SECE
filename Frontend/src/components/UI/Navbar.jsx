@@ -10,6 +10,8 @@ const Navbar = () => {
             <Link to="/contact">Contact</Link>
             <Link to="/products">Products</Link>
             <Link to="/productDetails/1">Product Details</Link>
+            <Link to="/login">Log in</Link>
+            <Link to="/register">Register</Link>
 
             
         </nav>

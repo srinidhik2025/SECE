@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 
-import Navbar from './components/ui/Navbar'
+import Navbar from './components/UI/Navbar'
 
 import Home from './pages/Home'
 import About from './pages/About'
@@ -9,6 +9,8 @@ import Contact from './pages/Contact'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import Task from "./pages/Task"
+import Login from './components/UI/Login'
+import Register from './components/UI/Register'
 
 const App = () => {
 
@@ -20,6 +22,8 @@ const App = () => {
 
                 <Route path="/" element={<Home />} />
                 <Route path="/task" element={<Task />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
                 <Route path="/about" element={<About />} />
 

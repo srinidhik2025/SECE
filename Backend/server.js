@@ -4,6 +4,7 @@ const connectDB = require('./config/db');
 const helmet=require('helmet')
 const app = express();
 const cors=require('cors')
+const cookieParser=require('cookie-parser')
 const errorHandler=require('./middleware/errorMiddleware');
 
 require('dotenv').config();
@@ -12,8 +13,10 @@ app.use(helmet())
 app.use(cors({
     origin:'http://localhost:5173'
 }))
+app.use(cookieParser())
 
 app.use(express.json());//accessing data from req it will convert raw data into json format
+app.use('/auth',require('./routes/authRoutes'))
 
 
 app.use('/tasks', require('./routes/taskRoutes'));

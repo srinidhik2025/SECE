@@ -10,15 +10,16 @@ const {
     updateTask,
     deleteTask
 } = require('../controllers/taskControllers');
+const { protect } = require('../middleware/authMiddleware');
 
-router.post('/createTask', createTask);
+router.post('/createTask', protect, createTask);
 
-router.get('/getTasks', getTasks);
+router.get('/getTasks', protect, getTasks);
 
-router.get('/getTask/:id', getTaskById);
+router.get('/getTask/:id', protect, getTaskById);
 
-router.put('/update/:id',updateTask)
+router.put('/update/:id', protect, updateTask)
 
-router.delete('/delete/:id',deleteTask)
+router.delete('/delete/:id', protect, deleteTask)
 
 module.exports = router;

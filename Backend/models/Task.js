@@ -1,4 +1,5 @@
 const mongoose=require("mongoose");
+
 const taskSchema=mongoose.Schema({
     title:{
         type:String,
@@ -17,6 +18,11 @@ const taskSchema=mongoose.Schema({
         type:String,
         enum:["low","medium","high"],
         default:"medium",
+    },
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
     }
 
 
