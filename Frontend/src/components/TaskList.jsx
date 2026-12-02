@@ -29,6 +29,10 @@ const TaskList =({ tasks, onEdit, onDelete })=> {
                                     {task.description}
                                 </p>
 
+                                <p className="text-sm text-gray-500">
+                                    Created by: {task.user?.name || "Unknown user"}
+                                </p>
+
                                 <div className="flex gap-2 text-sm">
                                     <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">
                                         {task.priority}

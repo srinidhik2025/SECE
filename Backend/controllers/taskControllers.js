@@ -24,7 +24,7 @@ const createTask = async (req, res,next) => {
 };
 const getTasks = async (req, res,next) => {
     try {
-        const tasks = await Task.find({ user: req.user.id });
+        const tasks = await Task.find({ user: req.user.id }).populate('user', 'name');
         res.status(200).json({data: tasks});
     } catch (error) {
         next(error)
