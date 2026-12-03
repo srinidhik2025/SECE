@@ -11,7 +11,7 @@ require('dotenv').config();
 
 app.use(helmet())
 app.use(cors({
-    origin:'http://localhost:5173'
+    origin:['http://localhost:5173','http://localhost:5174']
 }))
 app.use(cookieParser())
 
@@ -22,6 +22,9 @@ app.use('/auth',require('./routes/authRoutes'))
 app.use('/tasks', require('./routes/taskRoutes'));
 
 app.use('/api',require('./routes/uploadRoutes'));
+
+app.use('/ai',require('./routes/aiRoutes'))
+
 
 app.get('/', (req, res) => {
     res.send("Get API working");

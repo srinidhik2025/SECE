@@ -11,6 +11,7 @@ import ProductDetails from './pages/ProductDetails'
 import Task from "./pages/Task"
 import Login from './components/UI/Login'
 import Register from './components/UI/Register'
+import AIChat from './pages/AIChat'
 
 const App = () => {
 
@@ -32,6 +33,8 @@ const App = () => {
                 <Route path="/contact" element={<Contact />} />
 
                 <Route path="/products" element={<Products />} />
+
+                <Route path="/ai" Component={AIChat} />
 
                 <Route
                     path="/productDetails/:id"
