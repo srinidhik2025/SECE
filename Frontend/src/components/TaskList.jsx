@@ -1,5 +1,5 @@
-import { Button } from "@/components/UI/button";
-import { Card, CardContent } from "@/components/UI/card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 const TaskList =({ tasks, onEdit, onDelete })=> {
 
@@ -27,10 +27,6 @@ const TaskList =({ tasks, onEdit, onDelete })=> {
 
                                 <p className="text-sm text-gray-500">
                                     {task.description}
-                                </p>
-
-                                <p className="text-sm text-gray-500">
-                                    Created by: {task.user?.name || "Unknown user"}
                                 </p>
 
                                 <div className="flex gap-2 text-sm">

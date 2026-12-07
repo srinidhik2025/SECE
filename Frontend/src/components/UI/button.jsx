@@ -6,7 +6,12 @@ const variants = {
   ghost: 'bg-transparent hover:bg-gray-100',
 }
 
-export function Button({ variant = 'default', className = '', type = 'button', ...props }) {
+export function Button({
+  variant = 'default',
+  className = '',
+  type = 'button',
+  ...props
+}) {
   const variantClass = variants[variant] ?? variants.default
 
   return (

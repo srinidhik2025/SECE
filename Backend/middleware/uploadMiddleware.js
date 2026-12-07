@@ -1,16 +1,18 @@
 const multer=require('multer')
-const storage=multer.memoryStorage();
 
+const storage = multer.memoryStorage();//for cloud
+
+//for local
 // const storage=multer.diskStorage({
-//     destination:(req,full,cb)=>{
+//     destination:(req,file,cb)=>{
 //         cb(null,"uploads/")
 //     },
 //     filename:(req,file,cb)=>{
 //         cb(null,Date.now()+"-"+file.originalname)
 //     }
 // })
-
-const upload =multer({
+//initialize multer
+const upload=multer({
     storage:storage,
     limits:{
         fileSize:1024*1024*2

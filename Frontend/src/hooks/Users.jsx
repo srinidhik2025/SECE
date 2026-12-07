@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
+import {Table,TableHeader,TableRow,TableBody,TableCell, TableHead} from '@/components/ui/table'
 const Users = () => {
     const [users,setUsers]=useState([])
     const getUsers = async () => {
@@ -37,22 +38,23 @@ const Users = () => {
     <div>
       <h1>User Names</h1>
       <hr />
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>
           {users.map((user) => (
-            <tr key={user.id}>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-            </tr>
+            <TableRow>
+              <TableCell>{user.name}</TableCell>
+              <TableCell>{user.email}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       {/* <ul>
           {users.map((user)=>{

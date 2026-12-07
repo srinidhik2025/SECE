@@ -1,23 +1,21 @@
-import Parent from '@/components/Parent'
-import Count from '../hooks/Count'
-import { StudentContext } from '@/StudentContext'
+import Parent from "@/components/Parent"
+import Count from "@/hooks/Count"
+import SendMessage from "@/services/SendMessage"
+import SocketDemo from "@/services/SocketDemo"
+import { StudentContext } from "@/StudentContext"
 
 const About = () => {
-    let StudentName = "Srinidhi"
-    return (
-        <div className="flex flex-col items-center gap-4 p-5">
+    let StudentName="Student"
+  return (
+    <div>
+      <SendMessage/>
+      <SocketDemo />
+      <StudentContext.Provider value={StudentName}>
+        <Parent />
+      </StudentContext.Provider>
 
-            <h1>About Page</h1>
-
-            <p>This is About Page</p>
-
-            <Count />
-
-            <StudentContext.Provider value={StudentName}>
-            <Parent />
-            </StudentContext.Provider>
-        </div>
-    )
+      <Count />
+    </div>
+  )
 }
-
-export default About    
+export default About

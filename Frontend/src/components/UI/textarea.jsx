@@ -1,4 +1,4 @@
-function Textarea({ className = "", ...props }) {
+function Textarea({ className = '', ...props }) {
   return (
     <textarea
       data-slot="textarea"

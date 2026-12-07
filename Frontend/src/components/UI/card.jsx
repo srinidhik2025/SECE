@@ -1,4 +1,4 @@
-function Card({ className = "", ...props }) {
+function Card({ className = '', ...props }) {
   return (
     <div
       data-slot="card"
@@ -8,7 +8,7 @@ function Card({ className = "", ...props }) {
   )
 }
 
-function CardHeader({ className = "", ...props }) {
+function CardHeader({ className = '', ...props }) {
   return (
     <div
       data-slot="card-header"
@@ -18,7 +18,7 @@ function CardHeader({ className = "", ...props }) {
   )
 }
 
-function CardTitle({ className = "", ...props }) {
+function CardTitle({ className = '', ...props }) {
   return (
     <h3
       data-slot="card-title"
@@ -28,7 +28,7 @@ function CardTitle({ className = "", ...props }) {
   )
 }
 
-function CardContent({ className = "", ...props }) {
+function CardContent({ className = '', ...props }) {
   return (
     <div
       data-slot="card-content"

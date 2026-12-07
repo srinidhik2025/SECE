@@ -1,34 +1,47 @@
-import { Button } from "@/components/UI/button"
-import { useEffect,useState } from 'react'
-
+import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 const Count = () => {
-  const [count, setCount] = useState(0)
-  const [isCountVisible, setIsCountVisible] = useState(true)
-  useEffect(() => {
-    console.log("From useEffect");
-  }, [])
+    const [count,setCount]=useState(0)
+    const [isVisible,setIsVisible]=useState(true)
+
+    useEffect(()=>{
+        console.log("From useEffect");
+    },[])
 
   return (
     <div>
-      {isCountVisible && <h2>Count: {count}</h2>}
-      <Button onClick={() => setCount((currentCount) => currentCount + 1)}>
-        Increase
+      <h3>Count:{count}</h3>
+      <Button onClick={() => setCount(count + 1)}>Increase</Button>
+      <Button variant="destructive" onClick={() => setCount(0)}>
+        reset
       </Button>
-      <Button variant="destructive" onClick={() => {
-        setCount(0)
-        setIsCountVisible(true)
-      }}>
-        Reset
-      </Button>
-      <Button
-        variant="secondary"
-        aria-pressed={!isCountVisible}
-        onClick={() => setIsCountVisible((isVisible) => !isVisible)}
-      >
-        {isCountVisible ? 'Hide Count' : 'Show Count'}
-      </Button>
+    <br />
+     <Button onClick={()=>setIsVisible(!isVisible)}>Toggle</Button>
+
+      {isVisible && (
+        <p>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nisi dolores
+          minus omnis eligendi maiores id quam pariatur tempore et, quaerat
+          minima nobis voluptatibus esse atque eaque sapiente recusandae
+          deserunt natus!
+        </p>
+      )}
     </div>
   )
 }
-
 export default Count
+
+// const Count = () => {
+//     let count=0;
+//     const increase=()=>{
+//         count++;
+//         console.log(count);     
+//     }
+//   return (
+//     <div>
+//         <h2>Count:{count}</h2>
+//         <Button onClick={increase}>Increase</Button>
+//     </div>
+//   )
+// }
+// export default Count
