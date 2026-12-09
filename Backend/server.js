@@ -46,7 +46,7 @@ const io = new Server(server, {
 // CORS configuration
 app.use(
   cors({
-    origin: 'http://localhost:5173', // Change according to frontend port
+    origin: 'https://sece-su3x.vercel.app/', // Change according to frontend port
     credentials: true,
   }),
 )
