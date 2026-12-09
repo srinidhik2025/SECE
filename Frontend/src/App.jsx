@@ -12,10 +12,10 @@ import Task from "./pages/Task"
 
 import AIChat from "./pages/AIChat"
 
-import Navbar from "./components/ui/Navbar"
-import Login from "./components/ui/Login"
-import Register from "./components/ui/Register"
-import Chat from "./components/ui/Chat"
+import Navbar from "./components/UI/Navbar"
+import Login from "./components/UI/Login"
+import Register from "./components/UI/Register"
+import Chat from "./components/UI/Chat"
 
 const App = () => {
   let name="test"
