@@ -1,7 +1,7 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
-import { Card } from "@/components/ui/card"
+import { Card } from "@/components/UI/card"
 const ProductDetails = () => {
     const {id}=useParams()
     const [product,setProduct]=useState({})

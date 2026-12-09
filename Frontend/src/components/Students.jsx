@@ -1,7 +1,7 @@
 
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+import { Input } from "@/components/UI/input";
+import { Textarea } from "@/components/UI/textarea";
+import { Button } from "@/components/UI/button";
 
 const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
 

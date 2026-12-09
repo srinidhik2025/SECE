@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/UI/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/UI/card"
 import axios from "axios"
 import { useEffect, useState } from "react"
 import { Link } from 'react-router-dom'

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
-import {Table,TableHeader,TableRow,TableBody,TableCell, TableHead} from '@/components/ui/table'
+import {Table,TableHeader,TableRow,TableBody,TableCell, TableHead} from '@/components/UI/table'
 const Users = () => {
     const [users,setUsers]=useState([])
     const getUsers = async () => {

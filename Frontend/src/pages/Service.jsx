@@ -1,6 +1,6 @@
 import Students from "@/components/Students"
 import Users from "@/hooks/Users"
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/UI/button'
 const Service = () => {
   return (
     <div>

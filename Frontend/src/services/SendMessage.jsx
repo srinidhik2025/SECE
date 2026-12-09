@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import socket from "../socket"
-import { Input } from "../components/ui/input"
-import { Button } from "../components/ui/button"
+import { Input } from "../components/UI/input"
+import { Button } from "../components/UI/button"
 
 const SendMessage = () => {
     const [message,setMessage]=useState("")//send

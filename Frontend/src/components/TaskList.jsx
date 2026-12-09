@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/UI/button";
+import { Card, CardContent } from "@/components/UI/card";
 
 const TaskList =({ tasks, onEdit, onDelete })=> {
 

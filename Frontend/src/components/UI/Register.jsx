@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import api from '../../services/api'
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/UI/button'
+import { Input } from '@/components/UI/input'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/UI/card'
 
 function Register({ onSwitch }) {
   const [formData, setFormData] = useState({

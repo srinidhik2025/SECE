@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/UI/button";
 import { useEffect, useState } from "react";
 const Count = () => {
     const [count,setCount]=useState(0)

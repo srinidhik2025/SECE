@@ -1,7 +1,7 @@
 import TaskForm from "@/components/TaskForm"
 import TaskList from "@/components/TaskList"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/UI/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/UI/card"
 import API from "@/services/api"
 import { useEffect, useState } from "react"
 

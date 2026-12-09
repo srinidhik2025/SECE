@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
+import { Textarea } from "@/components/UI/textarea"
+import { Button } from "@/components/UI/button"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import API from "@/services/api"

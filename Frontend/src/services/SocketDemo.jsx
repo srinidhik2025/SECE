@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import socket from "../socket"
-import { Button } from "../components/ui/button"
+import { Button } from "../components/UI/button"
 
 const SocketDemo = () => {
     const sendMessage=()=>{
